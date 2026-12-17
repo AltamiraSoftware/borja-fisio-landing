@@ -49,8 +49,8 @@ export function Hero() {
         <figure className="relative mx-auto w-full max-w-[27rem]" data-enter style={{ "--enter-delay": "240ms" } as CSSProperties}>
           <div className="relative overflow-hidden rounded-[28px] border border-[#2EC4C6]/45 bg-white/[0.10] p-4 text-center shadow-[0_28px_65px_rgba(5,46,58,0.38)] backdrop-blur-xl md:p-5">
             <div className="absolute inset-0 bg-[linear-gradient(145deg,rgba(255,255,255,0.20)_0%,rgba(255,255,255,0.03)_100%)]" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[linear-gradient(155deg,#eef5f3_0%,#d7ebe5_46%,#7bbbc0_100%)]">
-              <Image src="/borja.png" alt="Borja Estarellas Botín, fisioterapeuta en Madrid" fill priority sizes="(min-width: 1024px) 27rem, 92vw" className="object-cover object-[50%_22%]" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[#052E3A]">
+              <Image src="/borja-estarellas-fisioterapeuta-madrid.webp" alt="Borja Estarellas, fisioterapeuta colegiado en Madrid" fill priority sizes="(min-width: 1024px) 27rem, 92vw" className="object-cover object-top" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#052E3A]/70 via-transparent to-transparent" />
               <div className="absolute inset-x-5 bottom-5 rounded-[18px] border border-[#1d7898]/40 bg-white/92 p-3.5 text-left text-[#073B4C] shadow-[0_16px_36px_rgba(7,59,76,0.30)] backdrop-blur-xl">
                 <div className="flex items-center gap-2.5"><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[linear-gradient(140deg,#073B4C_0%,#0F5366_65%,#2EC4C6_145%)] text-white shadow-[0_6px_14px_rgba(7,59,76,0.28)]"><Activity className="size-4" aria-hidden="true" /></span><div className="min-w-0"><p className="truncate text-[15px] font-semibold leading-tight">{siteConfig.fullName}</p><p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-[#5B6B73]"><span className="size-1.5 shrink-0 rounded-full bg-[#2EC4C6]" aria-hidden="true" />Fisioterapia Chamberí · Madrid</p></div></div>

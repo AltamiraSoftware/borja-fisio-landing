@@ -3,6 +3,7 @@ import { Activity, Dumbbell, HandHeart, ScanLine, Stethoscope } from "lucide-rea
 import { StandardPage } from "@/components/common/StandardPage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBanner } from "@/components/landing/CtaBanner";
+import { EditorialImage } from "@/components/common/EditorialImage";
 import { LocationSection } from "@/components/landing/LocationSection";
 import { Modalities } from "@/components/landing/Modalities";
 import { TreatmentHeroStrip } from "@/components/treatment/TreatmentHeroStrip";
@@ -80,6 +81,12 @@ export default function PathologiesPage() {
           </div>
         }
       >
+        <EditorialImage
+          src="/exploracion-cervical-hombro-madrid.webp"
+          alt="Exploración y valoración cervical y de hombro en fisioterapia en Madrid"
+          className="mx-auto mb-16 w-full max-w-4xl"
+          sizes="(max-width: 1024px) 100vw, 896px"
+        />
         <section id="patologias" className="scroll-mt-28">
           <SectionHeader
             align="center"

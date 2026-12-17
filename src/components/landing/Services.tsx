@@ -1,4 +1,4 @@
-import { Activity, Dumbbell, HandHeart, ScanLine } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { treatmentCategories } from "@/content/treatmentCategories";
 import { getTreatmentPath } from "@/content/treatments";
@@ -6,11 +6,25 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
 
-const categoryIcons = {
-  "terapia-manual": HandHeart,
-  "ejercicio-terapeutico": Dumbbell,
-  "fisioterapia-invasiva-ecoguiada": ScanLine,
-} as const;
+const categoryImages: Record<string, { src: string; alt: string }> = {
+  "terapia-manual": {
+    src: "/terapia-manual-espalda-contracturas-madrid.webp",
+    alt: "Tratamiento de terapia manual y masoterapia de espalda en Madrid",
+  },
+  "ejercicio-terapeutico": {
+    src: "/ejercicio-terapeutico-readaptacion-madrid.webp",
+    alt: "Sesión de ejercicio terapéutico y readaptación funcional en Madrid",
+  },
+  "fisioterapia-invasiva-ecoguiada": {
+    src: "/neuromodulacion-ecoguiada-hombro-madrid.webp",
+    alt: "Neuromodulación percutánea ecoguiada de hombro en Madrid",
+  },
+};
+
+const patologiasImage = {
+  src: "/patologias-lesiones-fisioterapia-madrid.webp",
+  alt: "Valoración y exploración de lesiones y patologías en fisioterapia en Madrid",
+};
 
 export function Services() {
   const cards = [
@@ -18,14 +32,14 @@ export function Services() {
       title: "Patologías",
       description: "Dolor, lesión o limitación de movimiento. Explora los motivos de consulta frecuentes antes de solicitar una valoración.",
       href: "/patologias",
-      icon: Activity,
+      image: patologiasImage as { src: string; alt: string } | undefined,
       cta: "Ver patologías",
     },
     ...treatmentCategories.map((category) => ({
       title: category.name,
       description: category.cardDescription,
       href: getTreatmentPath(category.slug),
-      icon: categoryIcons[category.slug as keyof typeof categoryIcons],
+      image: categoryImages[category.slug] as { src: string; alt: string } | undefined,
       cta: "Conocer el enfoque",
     })),
   ];
@@ -41,20 +55,24 @@ export function Services() {
         />
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-          {cards.map(({ title, description, href, icon: Icon, cta }) => (
-            <GlassCard key={href} variant="solid" className="group flex min-h-72 flex-col items-center p-7 text-center">
-              <div className="card-icon">
-                <Icon aria-hidden="true" />
+          {cards.map(({ title, description, href, image, cta }) => (
+            <GlassCard key={href} variant="solid" className="group flex min-h-72 flex-col overflow-hidden text-center">
+              {image ? (
+                <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#eef5f3]">
+                  <Image src={image.src} alt={image.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                </div>
+              ) : null}
+              <div className="flex flex-1 flex-col items-center p-7">
+                <h3 className="mt-6 flex min-h-14 items-center justify-center text-xl font-semibold text-[#073B4C]">
+                  {title}
+                </h3>
+                <p className="mt-3 flex-1 text-sm leading-7 text-[var(--color-muted)]">
+                  {description}
+                </p>
+                <Button href={href} size="sm" className="mt-6 self-center">
+                  {cta}
+                </Button>
               </div>
-              <h3 className="mt-6 flex min-h-14 items-center justify-center text-xl font-semibold text-[#073B4C]">
-                {title}
-              </h3>
-              <p className="mt-3 flex-1 text-sm leading-7 text-[var(--color-muted)]">
-                {description}
-              </p>
-              <Button href={href} size="sm" className="mt-6 self-center">
-                {cta}
-              </Button>
             </GlassCard>
           ))}
         </div>

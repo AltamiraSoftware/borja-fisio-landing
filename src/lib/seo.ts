@@ -44,7 +44,7 @@ export function getLandingJsonLd(): JsonLdObject {
         name: siteConfig.name,
         url: siteConfig.url,
         description: "Consulta independiente de fisioterapia de Borja Estarellas dentro del centro Meraki Salud Chamberí, en Almagro. También ofrece atención a domicilio en Madrid.",
-        image: `${siteConfig.url}/borja.png`,
+        image: `${siteConfig.url}/borja-estarellas-fisioterapeuta-madrid.webp`,
         logo: `${siteConfig.url}/logo.png`,
         address,
         areaServed: { "@type": "City", name: "Madrid" },

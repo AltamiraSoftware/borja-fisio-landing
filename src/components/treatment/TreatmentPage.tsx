@@ -3,6 +3,7 @@ import { CheckCircle2 } from "lucide-react";
 import type { Treatment } from "@/types/content";
 import { getCategoryTechniques, getTreatment, getTreatmentCategory, getTreatmentPath, isConsolidatedTreatment } from "@/content/treatments";
 import { InteriorHero } from "@/components/common/InteriorHero";
+import { EditorialImage } from "@/components/common/EditorialImage";
 import { CtaBanner } from "@/components/landing/CtaBanner";
 import { ContactSection } from "@/components/landing/ContactSection";
 import { Footer } from "@/components/landing/Footer";
@@ -18,6 +19,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { buildWhatsappHref } from "@/lib/utils";
 import { TreatmentHeroStrip } from "@/components/treatment/TreatmentHeroStrip";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { getPrimaryTreatmentImage, getSecondaryTreatmentImage } from "@/lib/treatmentImages";
 
 export function TreatmentPage({ treatment }: { treatment: Treatment }) {
   const whatsappHref = buildWhatsappHref(`Hola Borja, quiero consultarte mi caso sobre ${treatment.name.toLowerCase()}. Estoy en Madrid.`);
@@ -37,6 +39,8 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
       ? `En qué consiste ${treatment.name.toLocaleLowerCase("es-ES")}`
       : "Entender lo que te limita es el primer paso";
   const symptomsHeading = informationalPage ? "Situaciones en las que puede valorarse" : "Síntomas";
+  const primaryImage = getPrimaryTreatmentImage(treatment.slug);
+  const secondaryImage = getSecondaryTreatmentImage(treatment.slug);
 
   return (
     <>
@@ -112,12 +116,20 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
             </div>
           </section>
 
+          {primaryImage && (
+            <section className="px-4 pb-4" aria-label="Imagen del tratamiento">
+              <div className="mx-auto max-w-5xl">
+                <EditorialImage src={primaryImage.src} alt={primaryImage.alt} sizes="(max-width: 1024px) 100vw, 1024px" />
+              </div>
+            </section>
+          )}
+
           {treatment.whatIs && (
             <section id="que-es" className="scroll-mt-28 px-4 py-20">
               <div className="mx-auto max-w-7xl">
                 <SectionHeader align="center" eyebrow={treatment.kind === "category" ? "Enfoque de tratamiento" : "Información para pacientes"} title={treatment.kind === "category" ? `Conoce ${treatment.name.toLocaleLowerCase("es-ES")}` : `Qué debes saber sobre ${treatment.name.toLocaleLowerCase("es-ES")}`} description={treatment.whatIs} />
                 <div className="mt-12 grid gap-5 md:grid-cols-3">
-                  {[{ title: "¿Cuándo puede utilizarse?", body: treatment.whenUsed }, { title: "Cómo se integra", body: treatment.assessment }, { title: "Límites y precauciones", body: treatment.limitations }].map((item) => <GlassCard key={item.title} variant="solid" hover={false} className="flex min-h-56 flex-col p-7 text-left"><span className="card-icon !mx-0"><CheckCircle2 aria-hidden="true" /></span><h3 className="mt-6 text-xl font-semibold text-[#073B4C]">{item.title}</h3><p className="mt-3 leading-7 text-[var(--color-muted)]">{item.body}</p></GlassCard>)}
+                  {[{ title: "¿Cuándo puede utilizarse?", body: treatment.whenUsed }, { title: "Cómo se integra", body: treatment.assessment }, { title: "Límites y precauciones", body: treatment.limitations }].map((item) => <GlassCard key={item.title} variant="solid" hover={false} className="flex min-h-56 flex-col items-center p-7 text-center"><span className="card-icon"><CheckCircle2 aria-hidden="true" /></span><h3 className="mt-6 text-xl font-semibold text-[#073B4C]">{item.title}</h3><p className="mt-3 leading-7 text-[var(--color-muted)]">{item.body}</p></GlassCard>)}
                 </div>
               </div>
             </section>
@@ -135,13 +147,21 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                 />
                 <div className="mt-10 grid gap-5 md:grid-cols-3">
                   {treatment.benefitHighlights.map((benefit) => (
-                    <GlassCard key={benefit.title} variant="solid" hover={false} className="flex flex-col p-7 text-left">
-                      <span className="card-icon !mx-0"><CheckCircle2 aria-hidden="true" /></span>
+                    <GlassCard key={benefit.title} variant="solid" hover={false} className="flex flex-col items-center p-7 text-center">
+                      <span className="card-icon"><CheckCircle2 aria-hidden="true" /></span>
                       <h3 className="mt-5 text-xl font-semibold text-[#073B4C]">{benefit.title}</h3>
                       <p className="mt-3 flex-1 leading-7 text-[var(--color-muted)]">{benefit.description}</p>
                     </GlassCard>
                   ))}
                 </div>
+              </div>
+            </section>
+          )}
+
+          {secondaryImage && (
+            <section className="px-4 pb-4" aria-label="Entorno y equipamiento">
+              <div className="mx-auto max-w-5xl">
+                <EditorialImage src={secondaryImage.src} alt={secondaryImage.alt} sizes="(max-width: 1024px) 100vw, 1024px" />
               </div>
             </section>
           )}
@@ -218,13 +238,13 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                     ? "Estas técnicas se integran dentro de un plan individual. Consulta los servicios especializados que sí disponen de su propia página."
                     : "La ecografía y cada procedimiento invasivo tienen indicaciones y precauciones propias. Conócelos antes de solicitar una valoración."}
                 />
-                <div className={compactCategory ? "mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" : "treatment-card-row mt-12"}>
+                <div className="treatment-card-row mt-12">
                   {categoryTechniques.map((item) => (
-                    <GlassCard key={item.slug} variant="solid" hover={false} className={compactCategory ? "flex flex-col p-6 text-left" : "group flex min-h-72 flex-col p-7 text-center"}>
-                      <h3 className={compactCategory ? "text-lg font-semibold text-[#073B4C]" : "flex min-h-14 items-center justify-center text-xl font-semibold text-[#073B4C]"}>{item.name}</h3>
+                    <GlassCard key={item.slug} variant="solid" hover={false} className="group flex min-h-72 flex-col p-7 text-center">
+                      <h3 className="flex min-h-14 items-center justify-center text-xl font-semibold text-[#073B4C]">{item.name}</h3>
                       <p className="mt-3 flex-1 text-sm leading-7 text-[var(--color-muted)]">{item.whatIs ?? item.cardDescription}</p>
                       {!isConsolidatedTreatment(item.slug) && (
-                        <Link href={getTreatmentPath(item.slug)} className="btn btn--primary mt-5 min-h-10 self-start px-4 text-sm">
+                        <Link href={getTreatmentPath(item.slug)} className="btn btn--primary mt-5 min-h-10 self-center px-4 text-sm">
                           Ver servicio especializado
                         </Link>
                       )}

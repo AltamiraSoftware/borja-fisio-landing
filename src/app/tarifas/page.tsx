@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CheckCircle2, Home, MapPinned, MessageCircle } from "lucide-react";
 import { Header } from "@/components/landing/Header";
 import { Footer } from "@/components/landing/Footer";
@@ -26,6 +27,7 @@ const options = [
     price: siteConfig.priceClinic,
     description: "Atención presencial en una consulta independiente dentro de Meraki Salud Chamberí, en Almagro.",
     detail: "Calle de Caracas, 6, bajo izquierda · Cita previa",
+    image: { src: "/gabinete-fisioterapia-chamberi-camilla.webp", alt: "Gabinete de fisioterapia en Chamberí con camilla y zona de valoración" },
     cta: "Pedir cita en consulta",
     href: buildWhatsappHref("Hola Borja, quiero pedir una cita presencial en Chamberí."),
   },
@@ -35,6 +37,7 @@ const options = [
     price: siteConfig.priceHome,
     description: "Valoración y tratamiento en tu domicilio en Madrid, adaptados a tu situación y a tu entorno.",
     detail: "Zona y disponibilidad a confirmar antes de reservar",
+    image: undefined,
     cta: "Consultar mi zona",
     href: buildWhatsappHref("Hola Borja, quiero confirmar la zona y reservar una sesión a domicilio en Madrid."),
   },
@@ -69,15 +72,22 @@ export default function PricesPage() {
             </div>
 
             <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
-              {options.map(({ icon: Icon, title, price, description, detail, cta, href }) => (
-                <GlassCard key={title} variant="solid" className="flex min-h-[30rem] flex-col items-center p-8 text-center md:p-10">
-                  <span className="card-icon"><Icon aria-hidden="true" /></span>
-                  <h3 className="mt-7 text-2xl font-semibold text-[#073B4C]">{title}</h3>
-                  <p className="mt-6 text-6xl font-semibold tracking-[-0.04em] text-[#073B4C]">{price}</p>
-                  <p className="mt-2 text-sm font-medium text-[#0F5366]">Primera sesión</p>
-                  <p className="mt-6 flex-1 leading-7 text-[var(--color-muted)]">{description}</p>
-                  <p className="mt-5 border-t border-[#d6e3df] pt-5 text-sm font-medium leading-6 text-[#173f50]">{detail}</p>
-                  <Button href={href} className="mt-7 self-center">{cta}</Button>
+              {options.map(({ icon: Icon, title, price, description, detail, image, cta, href }) => (
+                <GlassCard key={title} variant="solid" className="group flex min-h-[30rem] flex-col overflow-hidden text-center">
+                  {image ? (
+                    <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#eef5f3]">
+                      <Image src={image.src} alt={image.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                    </div>
+                  ) : null}
+                  <div className="flex flex-1 flex-col items-center p-8 md:p-10">
+                    {image ? null : <span className="card-icon"><Icon aria-hidden="true" /></span>}
+                    <h3 className="mt-7 text-2xl font-semibold text-[#073B4C]">{title}</h3>
+                    <p className="mt-6 text-6xl font-semibold tracking-[-0.04em] text-[#073B4C]">{price}</p>
+                    <p className="mt-2 text-sm font-medium text-[#0F5366]">Primera sesión</p>
+                    <p className="mt-6 flex-1 leading-7 text-[var(--color-muted)]">{description}</p>
+                    <p className="mt-5 border-t border-[#d6e3df] pt-5 text-sm font-medium leading-6 text-[#173f50]">{detail}</p>
+                    <Button href={href} className="mt-7 self-center">{cta}</Button>
+                  </div>
                 </GlassCard>
               ))}
             </div>

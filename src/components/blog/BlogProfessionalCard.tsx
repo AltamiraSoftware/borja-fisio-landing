@@ -17,7 +17,7 @@ export function BlogProfessionalCard({ topic }: { topic: string }) {
           <div className="relative flex h-full flex-col items-start">
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-[#9af4ee]"><Stethoscope className="size-4" />Sobre el autor</p>
             <div className="relative mt-7 size-28 overflow-hidden rounded-[1.5rem] border-2 border-[#a6f1eb]/50 shadow-[0_14px_35px_rgba(0,0,0,.24)]">
-              <Image src="/borja.png" alt="Borja Estarellas Botín, fisioterapeuta en Madrid" fill sizes="112px" className="object-cover object-[50%_22%]" />
+              <Image src="/borja-estarellas-fisioterapeuta-madrid.webp" alt="Borja Estarellas, fisioterapeuta colegiado en Madrid" fill sizes="112px" className="object-cover object-top" />
             </div>
             <h2 id="borja-card-title" className="mt-5 text-2xl font-bold tracking-tight">{siteConfig.fullName}</h2>
             <p className="mt-1 text-sm font-semibold text-[#b8faf5]">Fisioterapeuta colegiado · n.º {siteConfig.registrationNumber}</p>

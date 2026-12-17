@@ -26,14 +26,14 @@ export function InteriorHero({ eyebrow, title, intro, actions, badges, strip }: 
           </div>
           <div className="relative mx-auto w-full max-w-[13rem] sm:max-w-[18rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[22rem] lg:self-center">
             <div className="relative overflow-hidden rounded-[28px] border border-[#2EC4C6]/45 bg-white/[0.10] p-2 shadow-[0_28px_65px_rgba(5,46,58,0.38)] backdrop-blur-xl sm:p-3">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-[#d7ebe5]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-[#052E3A]">
                 <Image
-                  src="/borja.png"
-                  alt="Borja Estarellas Botín, fisioterapeuta en Madrid"
+                  src="/borja-estarellas-fisioterapeuta-madrid.webp"
+                  alt="Borja Estarellas, fisioterapeuta colegiado en Madrid"
                   fill
                   priority
                   sizes="(min-width: 1024px) 22rem, (min-width: 640px) 18rem, 13rem"
-                  className="object-cover object-[50%_22%]"
+                  className="object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#052E3A]/55 via-transparent to-white/8" />
                 <div className="absolute inset-x-4 bottom-4 hidden rounded-[18px] border border-[#1d7898]/40 bg-white/92 p-3 text-left text-[#073B4C] shadow-[0_16px_36px_rgba(7,59,76,0.30)] backdrop-blur-xl sm:block">

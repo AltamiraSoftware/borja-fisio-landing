@@ -10,6 +10,7 @@ import { Services } from "@/components/landing/Services";
 import { AboutBorja } from "@/components/landing/AboutBorja";
 import { ContactSection } from "@/components/landing/ContactSection";
 import { InteriorHero } from "@/components/common/InteriorHero";
+import { EditorialImage } from "@/components/common/EditorialImage";
 import { TreatmentHeroStrip } from "@/components/treatment/TreatmentHeroStrip";
 import { Button } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
     title: "Fisioterapia en Chamberí, Madrid | Borja Estarellas",
     description: "Consulta independiente de fisioterapia en Calle de Caracas, 6, Chamberí. Atención con cita previa.",
     url: `${siteConfig.url}/fisioterapia-chamberi`,
+    images: [{ url: "/consulta-fisioterapia-meraki-salud-chamberi.webp", width: 1248, height: 832, alt: "Consulta independiente de fisioterapia en Meraki Salud Chamberí, Madrid" }],
   },
 };
 
@@ -92,6 +94,21 @@ export default function ChamberiPage() {
                 <p className="mt-4 leading-8 text-[var(--color-muted)]">{description}</p>
               </GlassCard>
             ))}
+          </div>
+        </section>
+
+        <section className="px-4 pb-20" aria-label="La consulta en imágenes">
+          <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
+            <EditorialImage
+              src="/consulta-fisioterapia-meraki-salud-chamberi.webp"
+              alt="Consulta independiente de fisioterapia en Meraki Salud Chamberí, Madrid"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+            <EditorialImage
+              src="/gabinete-fisioterapia-chamberi-camilla.webp"
+              alt="Gabinete de fisioterapia en Chamberí con camilla y zona de valoración"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
           </div>
         </section>
 
