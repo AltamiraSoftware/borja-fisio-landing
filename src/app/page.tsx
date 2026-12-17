@@ -62,6 +62,12 @@ export default function Home() {
           ctaText="Consultar por WhatsApp"
           ctaSubtext="Consulta 50 € · Domicilio 60 €"
           whatsappMsg="Hola Borja, quiero consultar una sesión de fisioterapia en Madrid."
+          secondaryHref="/contacto#formulario"
+          secondaryText="Ir al formulario"
+          image={{
+            src: "/exploracion-cervical-hombro-madrid.webp",
+            alt: "Exploración cervical y de hombro en la consulta de fisioterapia de Borja Estarellas en Chamberí, Madrid",
+          }}
         />
       </main>
       <Footer />

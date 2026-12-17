@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Image from "next/image";
 import { CheckCircle2, MessageCircle, ShieldCheck } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { buildWhatsappHref } from "@/lib/utils";
@@ -15,7 +16,7 @@ function track(event: string, params: Record<string, string> = {}) {
   window.dataLayer.push({ event, event_category: "form", location: "contact_form", page_path: window.location.pathname, ...params });
 }
 
-export function ContactSection({ topic, headingLevel = 2, messageIntro }: { topic?: string; headingLevel?: 1 | 2; messageIntro?: string }) {
+export function ContactSection({ topic, headingLevel = 2, messageIntro, showPortrait = false }: { topic?: string; headingLevel?: 1 | 2; messageIntro?: string; showPortrait?: boolean }) {
   const [status, setStatus] = useState<"idle" | "error" | "ready">("idle");
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const [contactPreference, setContactPreference] = useState("whatsapp");
@@ -71,11 +72,22 @@ export function ContactSection({ topic, headingLevel = 2, messageIntro }: { topi
               <li key={title}><h3 className="text-xl font-semibold text-white">{title}</h3><p className="mt-1 max-w-[44ch] leading-7 text-white/78">{text}</p></li>
             ))}
           </ol>
+          {showPortrait && (
+            <div className="relative mt-9 aspect-[4/5] w-full max-w-[260px] overflow-hidden rounded-2xl border border-white/15 shadow-lg">
+              <Image
+                src="/borja-estarellas-fisioterapeuta-madrid.webp"
+                alt="Borja Estarellas, fisioterapeuta en Madrid"
+                fill
+                sizes="260px"
+                className="object-cover object-top"
+              />
+            </div>
+          )}
           <Button href={buildWhatsappHref()} size="lg" className="mt-8" icon={<MessageCircle className="size-5" aria-hidden="true" />}>Escribir por WhatsApp</Button>
         </div>
 
         <div className="rounded-[16px] border border-[#2d6a7e] bg-[#073B4C] p-6 md:p-9">
-          <form onSubmit={handleSubmit} className="grid gap-5 text-left" data-contact-form aria-label="Formulario de contacto" noValidate>
+          <form id="formulario" onSubmit={handleSubmit} className="grid scroll-mt-28 gap-5 text-left" data-contact-form aria-label="Formulario de contacto" noValidate>
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8cf3ef]">Primera orientación</p>
               <h2 className="mt-3 text-2xl font-semibold text-white">Déjame tus datos para una primera orientación</h2>

@@ -314,7 +314,15 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
             </section>
           )}
 
-          <CtaBanner title="¿Quieres saber si este tratamiento encaja contigo?" description="Explícame brevemente qué te ocurre y en qué zona de Madrid estás. Te orientaré antes de reservar." ctaText="Consultar mi caso por WhatsApp" whatsappMsg={`Hola Borja, quiero consultarte mi caso sobre ${treatment.name.toLowerCase()}. Estoy en Madrid.`} />
+          <CtaBanner
+            title="¿Quieres saber si este tratamiento encaja contigo?"
+            description="Explícame brevemente qué te ocurre y en qué zona de Madrid estás. Te orientaré antes de reservar."
+            ctaText="Consultar mi caso por WhatsApp"
+            whatsappMsg={`Hola Borja, quiero consultarte mi caso sobre ${treatment.name.toLowerCase()}. Estoy en Madrid.`}
+            secondaryHref="/contacto#formulario"
+            secondaryText="Ir al formulario"
+            image={{ src: "/valoracion-fisioterapia-consulta-chamberi.webp", alt: "Valoración de fisioterapia en consulta con Borja Estarellas en Chamberí, Madrid" }}
+          />
         </div>
       </main>
       <Footer />

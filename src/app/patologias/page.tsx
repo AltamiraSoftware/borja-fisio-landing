@@ -77,6 +77,9 @@ export default function PathologiesPage() {
               title="¿No sabes qué tratamiento necesitas?"
               description="Cuéntame qué te ocurre. La valoración determina qué técnicas pueden ayudarte y cuál es la siguiente opción."
               ctaText="Consultar por WhatsApp"
+              secondaryHref="/contacto#formulario"
+              secondaryText="Ir al formulario"
+              image={{ src: "/valoracion-fisioterapia-consulta-chamberi.webp", alt: "Valoración de fisioterapia en consulta con Borja Estarellas en Chamberí, Madrid" }}
             />
           </div>
         }
