@@ -22,7 +22,7 @@ export const treatmentImages: Record<string, TreatmentImage> = {
     alt: "Sesión de ejercicio terapéutico y readaptación funcional en Madrid",
   },
   "ecografia-musculoesqueletica": {
-    src: "/ecografia-musculoesqueletica-hombro-madrid.webp",
+    src: "/neuromodulacion-ecoguiada-hombro-madrid.webp",
     alt: "Ecografía musculoesquelética de hombro realizada por Borja Estarellas en Madrid",
   },
   "fisioterapia-invasiva-ecoguiada": {
